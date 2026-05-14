@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ШІ — наше майбутнє</title>
+    <style>
+        :root {
+            --bg: #F5F0E8;
+            --card: #FFFBF5;
+            --border: #E7DCCB;
+            --text: #4A3F35;
+            --accent: #C4A882;
+            --hover: #D4C4AC;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== АНИМИРОВАННЫЙ ФОН ===== */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.1;
+            animation: orbFloat 20s infinite ease-in-out;
+        }
+        .orb:nth-child(1) { width: 400px; height: 400px; background: #D4C4AC; top: -8%; left: -10%; animation-delay: 0s; }
+        .orb:nth-child(2) { width: 300px; height: 300px; background: #C4A882; bottom: -10%; right: -8%; animation-delay: -7s; }
+        .orb:nth-child(3) { width: 250px; height: 250px; background: #E6DCCF; top: 45%; left: 35%; animation-delay: -14s; }
+        .orb:nth-child(4) { width: 350px; height: 350px; background: #EDE4D3; top: 15%; right: -12%; animation-delay: -3s; }
+        .orb:nth-child(5) { width: 200px; height: 200px; background: #D4C4AC; bottom: 25%; left: 8%; animation-delay: -10s; }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(80px, -100px) scale(1.4); }
+            50% { transform: translate(-40px, 50px) scale(0.7); }
+            75% { transform: translate(-90px, -30px) scale(1.3); }
+        }
+
+        /* ===== ЧАСТИЦЫ ===== */
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .particle {
+            position: absolute; background: #D4C4AC; border-radius: 50%; opacity: 0.25;
+            animation: floatParticle 14s infinite ease-in-out;
+        }
+        .particle:nth-child(1) { width: 10px; height: 10px; top: 12%; left: 8%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; top: 28%; right: 18%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 14px; height: 14px; bottom: 22%; left: 12%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; top: 60%; right: 8%; animation-delay: 1s; }
+        .particle:nth-child(5) { width: 8px; height: 8px; bottom: 35%; right: 22%; animation-delay: 6s; }
+        .particle:nth-child(6) { width: 11px; height: 11px; top: 40%; left: 55%; animation-delay: 3s; }
+        .particle:nth-child(7) { width: 7px; height: 7px; bottom: 50%; left: 30%; animation-delay: 5s; }
+        .particle:nth-child(8) { width: 9px; height: 9px; top: 75%; right: 35%; animation-delay: 7s; }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+            25% { transform: translate(40px, -70px) scale(1.8); opacity: 0.5; }
+            50% { transform: translate(-30px, 30px) scale(0.6); opacity: 0.15; }
+            75% { transform: translate(-50px, -40px) scale(1.4); opacity: 0.4; }
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(245, 240, 232, 0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+            animation: slideDown 0.6s ease-out;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .nav-logo { font-size: 1.5rem; font-weight: 800; color: #5C4B3A; transition: 0.3s; }
+        .nav-logo:hover { transform: scale(1.05); color: var(--accent); }
+        .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .nav-links a {
+            text-decoration: none; color: #7B6E5D; font-weight: 600; padding: 0.5rem 1.2rem;
+            border-radius: 30px; transition: 0.3s; font-size: 0.9rem; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 2px; background: var(--accent); transition: 0.3s; border-radius: 2px;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 60%; }
+        .nav-links a:hover, .nav-links a.active {
+            background: #E6DCCF; color: #5C4B3A;
+        }
+        .chat-btn {
+            background: var(--accent) !important; color: white !important;
+            animation: btnPulse 2s infinite;
+        }
+        .chat-btn:hover { animation: btnPulse 2s infinite, btnShake 0.5s ease-in-out !important; }
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(196, 168, 130, 0.5); }
+            50% { box-shadow: 0 0 0 18px rgba(196, 168, 130, 0); }
+        }
+        @keyframes btnShake {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+        .main-container {
+            max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 2rem;
+            position: relative; z-index: 1;
+            flex: 1;
+        }
+
+        /* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ===== */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeScale { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.08); }
+            70% { transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(196, 168, 130, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(196, 168, 130, 0.5); }
+        }
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes borderGlow {
+            0%, 100% { border-color: #E7DCCB; }
+            50% { border-color: #D4C4AC; }
+        }
+        @keyframes textShadow {
+            0%, 100% { text-shadow: 0 0 0 rgba(196, 168, 130, 0); }
+            50% { text-shadow: 0 0 20px rgba(196, 168, 130, 0.4); }
+        }
+
+        .anim { opacity: 0; animation-fill-mode: forwards; animation-duration: 0.8s; animation-timing-function: ease-out; }
+        .fade-up { animation-name: fadeUp; }
+        .fade-down { animation-name: fadeDown; }
+        .fade-scale { animation-name: fadeScale; }
+        .slide-left { animation-name: slideLeft; }
+        .slide-right { animation-name: slideRight; }
+        .bounce-in { animation-name: bounceIn; animation-duration: 0.9s; }
+
+        .d-1 { animation-delay: 0.1s; } .d-2 { animation-delay: 0.2s; } .d-3 { animation-delay: 0.3s; }
+        .d-4 { animation-delay: 0.4s; } .d-5 { animation-delay: 0.5s; } .d-6 { animation-delay: 0.6s; }
+        .d-7 { animation-delay: 0.7s; } .d-8 { animation-delay: 0.8s; }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero { text-align: center; padding: 3rem 0 1.5rem; }
+        .hero-badge {
+            display: inline-block; background: linear-gradient(135deg, #E6DCCF, #F0E8DB);
+            background-size: 200% 200%; padding: 0.5rem 1.5rem;
+            border-radius: 50px; font-weight: 700; color: #6B5A48; letter-spacing: 1px;
+            margin-bottom: 1.5rem; animation: glowPulse 3s infinite, gradientShift 4s infinite;
+        }
+        .hero h1 { 
+            font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: #5C4B3A;
+            animation: textShadow 3s infinite;
+        }
+        .rotating-word {
+            display: inline-block; background: #E6DCCF; padding: 0.2rem 1.6rem;
+            border-radius: 50px; font-weight: 700; color: #6B5A48; min-width: 190px;
+            transition: 0.4s; animation: floatUpDown 3s infinite;
+        }
+        .hero p { font-size: 1.2rem; color: #7B6E5D; max-width: 700px; margin: 1.5rem auto 0; }
+
+        /* ===== СТАТИСТИКА ===== */
+        .stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 2rem 0; }
+        .stat-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+            padding: 1.5rem 2rem; text-align: center; min-width: 140px;
+            transition: 0.4s; cursor: default; animation: borderGlow 4s infinite;
+        }
+        .stat-card:hover { 
+            transform: translateY(-8px); box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+            animation: borderGlow 1s infinite;
+        }
+        .stat-card:nth-child(1) { animation-delay: 0s; }
+        .stat-card:nth-child(2) { animation-delay: 0.5s; }
+        .stat-card:nth-child(3) { animation-delay: 1s; }
+        .stat-card:nth-child(4) { animation-delay: 1.5s; }
+        .stat-card .num { font-size: 2.5rem; font-weight: 900; color: var(--accent); }
+        .stat-card .lbl { font-size: 0.8rem; color: #A69480; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+        /* ===== ЗАГОЛОВКИ СЕКЦИЙ ===== */
+        .section-title {
+            text-align: center; font-size: 2.2rem; font-weight: 800; color: #5C4B3A;
+            margin: 2.5rem 0 1.5rem; position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 70px; height: 3px; background: var(--accent);
+            margin: 0.8rem auto 0; border-radius: 3px;
+            animation: glowPulse 2s infinite;
+        }
+
+        /* ===== СЕТКА КАРТОЧЕК ===== */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 28px;
+            padding: 2rem; transition: all 0.45s cubic-bezier(0.25,0.8,0.25,1.2);
+            position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212,196,172,0.1) 0%, transparent 70%);
+            opacity: 0; transition: 0.5s;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover { transform: translateY(-12px); border-color: var(--hover); box-shadow: 0 30px 45px -18px rgba(0,0,0,0.12); }
+        .card:hover .card-icon-wrap { animation: shake 0.5s ease-in-out; }
+        .card-icon-wrap {
+            width: 60px; height: 60px; background: #F0E8DB; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            margin-bottom: 1.2rem; transition: 0.4s; position: relative; z-index: 1;
+        }
+        .card:hover .card-icon-wrap { background: #E4D5C0; animation: spinSlow 1s ease-in-out; }
+        .card h3 { font-size: 1.5rem; font-weight: 700; position: relative; z-index: 1; }
+        .card .dev { font-size: 0.8rem; color: #B09A7F; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-bottom: 0.6rem; }
+        .card p { color: #5F5347; font-size: 0.95rem; margin-bottom: 1rem; position: relative; z-index: 1; }
+        .card ul { list-style: none; padding: 0; position: relative; z-index: 1; }
+        .card ul li { padding: 0.3rem 0; color: #6B5A48; font-size: 0.9rem; transition: 0.3s; }
+        .card ul li:hover { transform: translateX(5px); color: var(--accent); }
+        .card ul li::before { content: '✦ '; color: var(--accent); }
+        .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1rem; position: relative; z-index: 1; }
+        .tag { 
+            background: #F5EDE2; color: #9B8470; padding: 0.3rem 0.8rem; 
+            border-radius: 20px; font-size: 0.75rem; font-weight: 700; transition: 0.3s;
+        }
+        .tag:hover { background: #E4D5C0; color: #5C4B3A; transform: scale(1.1); }
+
+        /* ===== ТАЙМЛАЙН ===== */
+        .timeline { position: relative; padding: 1rem 0; }
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, transparent, #E7DCCB, #D4C4AC, #E7DCCB, transparent);
+            transform: translateX(-50%);
+        }
+        .tl-item {
+            display: flex; align-items: center; margin: 2rem 0; position: relative;
+        }
+        .tl-item:nth-child(odd) { flex-direction: row; }
+        .tl-item:nth-child(even) { flex-direction: row-reverse; }
+        .tl-content {
+            width: 45%; background: var(--card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 1.5rem; transition: 0.4s;
+        }
+        .tl-content:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .tl-dot {
+            width: 18px; height: 18px; background: var(--accent); border-radius: 50%;
+            position: absolute; left: 50%; transform: translateX(-50%); z-index: 2;
+            animation: glowPulse 2.5s infinite;
+        }
+        .tl-dot::after {
+            content: ''; position: absolute; top: -6px; left: -6px; width: 30px; height: 30px;
+            border: 2px solid var(--accent); border-radius: 50%; opacity: 0.4;
+            animation: glowPulse 2.5s infinite 0.5s;
+        }
+        .tl-year { font-weight: 900; color: var(--accent); font-size: 1.2rem; }
+        .tl-content h4 { margin: 0.3rem 0; }
+        .tl-content p { color: #7B6E5D; font-size: 0.9rem; }
+
+        /* ===== ЦИТАТА ===== */
+        .quote-block {
+            background: #F9F4EC; border: 2px solid #E8DCCE; border-radius: 30px;
+            padding: 2.5rem; text-align: center; margin: 2rem 0;
+            animation: glowPulse 4s infinite; position: relative; overflow: hidden;
+        }
+        .quote-block::before {
+            content: '"'; position: absolute; top: -20px; left: 20px;
+            font-size: 10rem; color: #E7DCCB; opacity: 0.5; font-family: serif;
+            animation: floatUpDown 5s infinite;
+        }
+        .quote-text { font-size: 1.4rem; font-style: italic; color: #5C4B3A; position: relative; z-index: 1; }
+        .quote-author { margin-top: 1rem; font-weight: 700; color: #B09A7F; }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ЧАТА ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(5px);
+            z-index: 999; display: none; align-items: center; justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-overlay.open .modal { animation: bounceIn 0.6s; }
+        .modal {
+            background: #FDF9F2; border-radius: 30px; padding: 2rem; max-width: 550px; width: 90%;
+            max-height: 85vh; overflow-y: auto; position: relative;
+            border: 2px solid #E8DCCE; box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1.2rem; background: none; border: none;
+            font-size: 1.8rem; cursor: pointer; color: #B09A7F; transition: 0.3s;
+        }
+        .modal-close:hover { color: #5C4B3A; transform: rotate(90deg) scale(1.2); }
+        .chat-header { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #6B5A48; margin-bottom: 1.5rem; }
+        .online-dot { width: 10px; height: 10px; background: #7BA87F; border-radius: 50%; animation: blink 1.4s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+        .msg { display: flex; gap: 0.7rem; margin: 1rem 0; align-items: flex-end; }
+        .msg.user { justify-content: flex-end; }
+        .av { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; transition: 0.3s; }
+        .av:hover { transform: scale(1.2) rotate(10deg); }
+        .av.bot { background: #D6C8B6; }
+        .av.usr { background: #D0C0A8; order: 2; }
+        .bbl {
+            background: #FFF; padding: 0.9rem 1.3rem; border-radius: 22px 22px 6px 22px;
+            max-width: 75%; border: 1px solid #EDE3D4; font-size: 0.95rem; transition: 0.3s;
+        }
+        .bbl:hover { transform: scale(1.02); }
+        .msg.user .bbl { background: #EAE0D2; border-radius: 22px 22px 22px 6px; border-color: #DDCFBC; }
+        .cat-box {
+            margin-top: 0.5rem; background: #FFF; padding: 0.6rem; border-radius: 18px;
+            border: 2px solid #EDE3D4; display: inline-block; transition: 0.4s;
+            animation: floatUpDown 4s infinite;
+        }
+        .cat-box:hover { transform: scale(1.04); box-shadow: 0 15px 35px rgba(0,0,0,0.1); animation: none; }
+        .cat-box img { width: 220px; border-radius: 14px; display: block; }
+        .cat-cap { font-size: 0.7rem; color: #A69480; text-align: center; margin-top: 0.3rem; }
+        .typing { display: flex; gap: 4px; padding: 0.4rem 0; }
+        .typing span { width: 7px; height: 7px; background: #B09A7F; border-radius: 50%; animation: bounce 1.2s infinite; }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-9px)} }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            text-align: center; padding: 1.2rem; color: #B7A794; border-top: 1px solid #E7DCCB;
+            animation: fadeUp 1s ease-out; position: relative; z-index: 1; background: rgba(245, 240, 232, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        footer p { transition: 0.3s; margin: 0; }
+        footer p:hover { color: var(--accent); transform: scale(1.02); }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .tl-item, .tl-item:nth-child(even) { flex-direction: column; align-items: flex-start; }
+            .tl-content { width: 85%; margin-left: 2.5rem; }
+            .tl-dot { left: 20px; }
+            .grid, .grid-3 { grid-template-columns: 1fr; }
+            .main-container { padding: 1.5rem 1rem 1rem; }
+            .hero { padding: 2rem 0 1rem; }
+            .section-title { margin: 2rem 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- АНИМИРОВАННЫЙ ФОН -->
+    <div class="bg-animation">
+        <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+        <div class="orb"></div><div class="orb"></div>
+    </div>
+
+    <!-- ЧАСТИЦЫ -->
+    <div class="particles">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav>
+        <div class="nav-logo">🤖 ШІ-Майбутнє</div>
+        <div class="nav-links">
+            <a href="#hero" class="active">Головна</a>
+            <a href="#models">Моделі</a>
+            <a href="#history">Історія</a>
+            <a href="#future">Майбутнє</a>
+            <a href="#" class="chat-btn" id="openChatBtn">💬 Чат</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- ГЕРОЙ -->
+        <section id="hero" class="hero anim fade-scale">
+            <div class="hero-badge">🌍 Майбутнє вже сьогодні</div>
+            <h1>ШІ — наше <span class="rotating-word" id="rotatingAi">ChatGPT</span></h1>
+            <p class="anim fade-up d-2">
+                Штучний інтелект змінює кожну сферу життя: від медицини до космосу, від творчості до програмування. Це не майбутнє — це реальність.
+            </p>
+        </section>
+
+        <!-- СТАТИСТИКА -->
+        <div class="stats anim fade-up d-3">
+            <div class="stat-card"><div class="num" data-target="200">0</div><div class="lbl">Млн користувачів</div></div>
+            <div class="stat-card"><div class="num" data-target="180">0</div><div class="lbl">Моделей у світі</div></div>
+            <div class="stat-card"><div class="num" data-target="95">0</div><div class="lbl">% Точність</div></div>
+            <div class="stat-card"><div class="num" data-target="60">0</div><div class="lbl">+ Країн</div></div>
+        </div>
+
+        <!-- МОДЕЛИ -->
+        <h2 id="models" class="section-title anim fade-up d-3">🔍 Провідні ШІ-моделі</h2>
+        <div class="grid anim fade-up d-4">
+            <div class="card">
+                <div class="card-icon-wrap">🧠</div>
+                <h3>ChatGPT</h3><div class="dev">OpenAI</div>
+                <p>Флагманська модель GPT-4o з мультимодальністю. Працює з текстом, кодом, зображеннями через DALL·E 3.</p>
+                <ul><li>Контекст: 128K токенів</li><li>Мультимодальність</li><li>Code Interpreter</li></ul>
+                <div class="tags"><span class="tag">GPT-4o</span><span class="tag">DALL·E</span><span class="tag">Web Search</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🌐</div>
+                <h3>Gemini</h3><div class="dev">Google DeepMind</div>
+                <p>Найпотужніша мультимодальна модель від Google. Розуміє текст, фото, відео, аудіо та код одночасно.</p>
+                <ul><li>Gemini Ultra 1.0</li><li>Інтеграція з Google</li><li>Аналіз відео</li></ul>
+                <div class="tags"><span class="tag">Ultra</span><span class="tag">Google AI</span><span class="tag">Bard</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🤖</div>
+                <h3>DeepSeek</h3><div class="dev">Я — твій ШІ</div>
+                <p>Відкрита модель із рекордним контекстом 1M токенів. Безкоштовна, потужна, з відкритим кодом.</p>
+                <ul><li>Контекст: 1 000 000 токенів</li><li>Open Source</li><li>Аналіз файлів</li></ul>
+                <div class="tags"><span class="tag">1M Context</span><span class="tag">Безкоштовно</span><span class="tag">Open Source</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">⚡</div>
+                <h3>Grok</h3><div class="dev">xAI (Ілон Маск)</div>
+                <p>Зухвалий ШІ з доступом до даних X у реальному часі. Унікальний стиль, гумор і сміливі відповіді.</p>
+                <ul><li>Real-time X дані</li><li>Особистість</li><li>Гострі відповіді</li></ul>
+                <div class="tags"><span class="tag">Real-time</span><span class="tag">X/Twitter</span><span class="tag">Гумор</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🎬</div>
+                <h3>Sora</h3><div class="dev">OpenAI</div>
+                <p>Революція у генерації відео. Створює реалістичні відеосцени до 60 секунд із текстового опису.</p>
+                <ul><li>Відео до 60 сек</li><li>Фотореалізм</li><li>Текст → Відео</li></ul>
+                <div class="tags"><span class="tag">Text→Video</span><span class="tag">60s</span><span class="tag">4K</span></div>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🎨</div>
+                <h3>Midjourney</h3><div class="dev">Midjourney Inc.</div>
+                <p>Найкраща модель для генерації художніх зображень. Створює неймовірні арти за текстовими описами.</p>
+                <ul><li>Версія V6</li><li>Фотореалізм</li><li>Дискорт-інтеграція</li></ul>
+                <div class="tags"><span class="tag">V6</span><span class="tag">Art</span><span class="tag">Discord</span></div>
+            </div>
+        </div>
+
+        <!-- ІСТОРІЯ -->
+        <h2 id="history" class="section-title anim fade-up d-5">📜 Історія розвитку ШІ</h2>
+        <div class="timeline anim fade-up d-6">
+            <div class="tl-item"><div class="tl-dot"></div>
+                <div class="tl-content"><span class="tl-year">1950</span><h4>Тест Тюрінга</h4><p>Алан Тюрінг публікує статтю "Обчислювальні машини та інтелект", закладаючи основи ШІ.</p></div>
+            </div>
+            <div class="tl-item"><div class="tl-dot"></div>
+                <div class="tl-content"><span class="tl-year">1997</span><h4>Deep Blue</h4><p>Комп'ютер IBM Deep Blue перемагає чемпіона світу з шахів Гаррі Каспарова.</p></div>
+            </div>
+            <div class="tl-item"><div class="tl-dot"></div>
+                <div class="tl-content"><span class="tl-year">2012</span><h4>AlexNet</h4><p>Нейромережа AlexNet перемагає в конкурсі ImageNet, починається ера глибокого навчання.</p></div>
+            </div>
+            <div class="tl-item"><div class="tl-dot"></div>
+                <div class="tl-content"><span class="tl-year">2017</span><h4>Transformer</h4><p>Google представляє архітектуру Transformer — основу всіх сучасних мовних моделей.</p></div>
+            </div>
+            <div class="tl-item"><div class="tl-dot"></div>
+                <div class="tl-content"><span class="tl-year">2022</span><h4>ChatGPT</h4><p>OpenAI запускає ChatGPT. 100 млн користувачів за 2 місяці — найшвидше зростання в історії.</p></div>
+            </div>
+            <div class="tl-item"><div class="tl-dot"></div>
+                <div class="tl-content"><span class="tl-year">2024</span><h4>AGI на горизонті</h4><p>Моделі досягають людського рівня в багатьох тестах. Розмови про загальний ШІ стають реальністю.</p></div>
+            </div>
+        </div>
+
+        <!-- БУДУЩЕЕ -->
+        <h2 id="future" class="section-title anim fade-up d-7">🚀 Майбутнє ШІ: що далі?</h2>
+        <div class="grid-3 anim fade-up d-8">
+            <div class="card">
+                <div class="card-icon-wrap">🏥</div>
+                <h3>Медицина</h3>
+                <p>ШІ діагностує хвороби раніше за лікарів, розробляє ліки за тижні, а не роки, та проводить операції з надлюдською точністю.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🚗</div>
+                <h3>Транспорт</h3>
+                <p>Повністю автономні авто, розумні міста без заторів, дрони для доставки — ШІ керує рухом майбутнього.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🎓</div>
+                <h3>Освіта</h3>
+                <p>Персональні ШІ-вчителі для кожної дитини. Навчання адаптується під стиль, темп і потреби учня.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🌌</div>
+                <h3>Космос</h3>
+                <p>ШІ керує марсоходами, аналізує дані з телескопів, шукає екзопланети та допомагає колонізувати інші світи.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🎵</div>
+                <h3>Творчість</h3>
+                <p>Музика, фільми, книги, створені ШІ. Нові форми мистецтва, які ми навіть не можемо уявити зараз.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon-wrap">🤝</div>
+                <h3>Співпраця</h3>
+                <p>Люди та ШІ працюють разом. Не заміна, а підсилення — симбіоз людського розуму та машинної потужності.</p>
+            </div>
+        </div>
+
+        <!-- ЦИТАТА -->
+        <div class="quote-block anim fade-scale d-8">
+            <p class="quote-text">"Штучний інтелект — це, мабуть, найважливіша річ, над якою людство коли-небудь працювало. Я думаю про це як про щось глибше, ніж електрика чи вогонь."</p>
+            <p class="quote-author">— Сундар Пічаї, CEO Google</p>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ЧАТА -->
+    <div class="modal-overlay" id="chatModal">
+        <div class="modal">
+            <button class="modal-close" id="closeChatBtn">✕</button>
+            <div class="chat-header"><span class="online-dot"></span> Чат із DeepSeek · онлайн</div>
+            <div class="msg user"><div class="av usr">Я</div><div class="bbl">Намалюй, будь ласка, милого рудого кота в космосі 🐱✨</div></div>
+            <div class="msg"><div class="av bot">🤖</div>
+                <div>
+                    <div class="bbl"><strong>Добре!</strong> Ось твій космічний кіт:</div>
+                    <div class="cat-box">
+                        <img src="https://i.ibb.co/21fc0P4b/Gemini-Generated-Image-txpbbltxpbbltxpb.png" alt="Космічний кіт">
+                        <div class="cat-cap">🐱 Згенеровано ШІ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="msg" style="opacity:0.7;"><div class="av bot">🤖</div>
+                <div class="typing"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🌾 Штучний інтелект — наше майбутнє · 2024 · Майбутнє пишеться зараз</p>
+    </footer>
+
+    <script>
+        // Ротація назв
+        const aiNames = ["ChatGPT", "Gemini", "DeepSeek", "Grok", "Sora"];
+        let idx = 0;
+        const rot = document.getElementById('rotatingAi');
+        setInterval(() => {
+            idx = (idx + 1) % aiNames.length;
+            rot.style.opacity = '0'; rot.style.transform = 'translateY(-15px)';
+            setTimeout(() => { rot.textContent = aiNames[idx]; rot.style.opacity = '1'; rot.style.transform = 'translateY(0)'; }, 300);
+        }, 2500);
+
+        // Анімація чисел
+        const nums = document.querySelectorAll('.stat-card .num');
+        function animNums() {
+            nums.forEach(n => {
+                const t = +n.getAttribute('data-target');
+                const dur = 1800; const step = t / (dur / 16); let c = 0;
+                const iv = setInterval(() => {
+                    c += step;
+                    if (c >= t) { n.textContent = t + '+'; clearInterval(iv); }
+                    else { n.textContent = Math.floor(c) + '+'; }
+                }, 16);
+            });
+        }
+        let done = false;
+        window.addEventListener('scroll', () => { if (!done && scrollY > 150) { animNums(); done = true; } });
+        setTimeout(() => { if (!done) { animNums(); done = true; } }, 1200);
+
+        // Модальне вікно
+        const modal = document.getElementById('chatModal');
+        document.getElementById('openChatBtn').addEventListener('click', e => { e.preventDefault(); modal.classList.add('open'); });
+        document.getElementById('closeChatBtn').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+        // Паралакс орбіт і частинок
+        document.addEventListener('mousemove', e => {
+            const orbs = document.querySelectorAll('.orb');
+            const parts = document.querySelectorAll('.particle');
+            const x = e.clientX / innerWidth - 0.5;
+            const y = e.clientY / innerHeight - 0.5;
+            orbs.forEach((o, i) => {
+                const mx = x * (40 + i * 15); const my = y * (40 + i * 15);
+                o.style.transform = `translate(${mx}px, ${my}px)`;
+            });
+            parts.forEach((p, i) => {
+                const mx = x * (20 + i * 8); const my = y * (20 + i * 8);
+                p.style.transform = `translate(${mx}px, ${my}px)`;
+            });
+        });
+
+        // Плавний скрол
+        document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const id = a.getAttribute('href');
+                if (id === '#') return;
+                document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Активація посилань при скролі
+        window.addEventListener('scroll', () => {
+            const secs = document.querySelectorAll('section, h2[id]');
+            const links = document.querySelectorAll('.nav-links a:not(.chat-btn)');
+            let cur = '';
+            secs.forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.getAttribute('id'); });
+            links.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + cur); });
+        });
+    </script>
+</body>
+</html>
